@@ -24,6 +24,17 @@
 
 iPhone 主畫面上的 App 和 Safari 資料是分開的：安裝後請在 App 裡「貼上邀請連結」加入旅程。
 
+## 4. 拍收據（選用）
+
+使用 Firebase AI Logic（Gemini Developer API 免費方案）與 App Check。
+
+1. Firebase 主控台 → AI Logic → 開始使用 → 選 **Gemini Developer API**。
+2. 建立 reCAPTCHA Enterprise **網站**金鑰，網域填 `<帳號>.github.io`，不要勾選核取方塊驗證。
+3. Firebase 主控台 → App Check → 應用程式 → 用該金鑰註冊網頁應用程式。
+4. 把網站金鑰填進 `config.js` 的 `siteKey`。
+
+照片會傳給 Google 判讀；免費方案的內容可能被 Google 用來改善產品。
+
 ## 注意
 
 - 拿到邀請連結的人都能看、改、刪這趟旅程的花費，請勿公開張貼。

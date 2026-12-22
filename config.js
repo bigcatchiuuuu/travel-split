@@ -7,3 +7,10 @@ window.FIREBASE_CONFIG = {
   messagingSenderId: "796111551595",
   appId: "1:796111551595:web:9ab3e8526d3108a88d852e"
 };
+
+// 拍收據（Firebase AI Logic）。siteKey 是 App Check 的 reCAPTCHA Enterprise 網站金鑰，也是公開的。
+// siteKey 留 null 時，「拍收據」按鈕不會出現。
+window.RECEIPT_AI = {
+  model: "gemini-3.5-flash-lite",
+  siteKey: null
+};
