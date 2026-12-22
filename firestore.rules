@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 旅程 id 是隨機的長字串，知道連結的人才進得來；沒有人能列出所有旅程
+    match /trips/{trip} {
+      function signedIn() { return request.auth != null; }
+      function validTrip(d) {
+        return trip.size() >= 20
+          && d.name is string && d.name.size() <= 100
+          && d.cur is string && d.cur.size() == 3
+          && d.members is list && d.members.size() >= 1 && d.members.size() <= 50
+          && d.owner is string;
+      }
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && validTrip(request.resource.data)
+        && request.resource.data.owner == request.auth.uid;
+      allow update: if signedIn() && validTrip(request.resource.data)
+        && request.resource.data.owner == resource.data.owner;
+      // 只有建立旅程的裝置能永久刪除
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+
+      match /expenses/{expense} {
+        function validExpense(d) {
+          return d.title is string && d.title.size() <= 100
+            && d.amt is number && d.amt > 0 && d.rate is number && d.rate > 0
+            && d.cur is string && d.cur.size() == 3
+            && d.cat is string && d.cat.size() <= 20
+            && d.date is string && d.date.size() == 10
+            && d.payer is string && d.payer.size() <= 40
+            && d.shares is map && d.shares.size() >= 1 && d.shares.size() <= 50;
+        }
+        allow read, delete: if signedIn();
+        allow create, update: if signedIn() && validExpense(request.resource.data);
+      }
+    }
+  }
+}
