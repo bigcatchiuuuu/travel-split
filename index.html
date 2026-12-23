@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>旅費分帳</title>
 <meta name="description" content="一起記旅費，自動換算台幣並分帳">
-<meta name="theme-color" content="#f6efe3">
+<meta name="theme-color" content="#fdf0dc">
 <meta name="apple-mobile-web-app-title" content="旅費分帳">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{color-scheme:light;--page:#f6efe3;--bg:#fffdf8;--ink:#3b2f2a;--sub:#6f6058;--line:#e6d9c3;--fill:#f8ecd8;--acc:#2a6a64;--bad:#b3261e}
+:root{color-scheme:light;--page:#fdf0dc;--bg:#fffdf8;--ink:#3b2f2a;--sub:#6f6058;--line:#e6d9c3;--fill:#f8ecd8;--acc:#2a6a64;--bad:#b3261e}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--page)}
 /* 插畫固定在畫面右下角，內容放在卡片上蓋過它 */
-body::before{content:"";position:fixed;z-index:-1;right:0;bottom:0;width:min(100vw,480px);aspect-ratio:672/443;background:url(bg.webp?2) right bottom/contain no-repeat;mask:linear-gradient(#0000,#000 12%),linear-gradient(90deg,#0000,#000 25%);mask-composite:intersect}
+body::before{content:"";position:fixed;z-index:-1;right:0;bottom:0;width:min(100vw,480px);aspect-ratio:852/613;background:url(bg.webp?3) right bottom/contain no-repeat;mask:linear-gradient(#0000,#000 12%),linear-gradient(90deg,#0000,#000 25%);mask-composite:intersect}
 body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);color:var(--ink);font:16px/1.55 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
 main,header{max-width:1040px;margin:auto;padding:20px}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
@@ -35,7 +35,7 @@ form{display:grid;gap:14px}
 .bar{display:flex;gap:8px;flex-wrap:wrap}.bar select{width:auto;max-width:220px}
 .grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:start}
 .total{font-size:44px;font-weight:650;line-height:1.15;letter-spacing:-.02em}
-main{padding-bottom:calc(min(100vw,480px)*0.67)}
+main{padding-bottom:calc(min(100vw,480px)*0.73)}
 section,#tripForm,#expForm{background:#fffdf8f2;border:1px solid var(--line);border-radius:16px;padding:18px}
 section+section{margin-top:16px}
 .item{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
